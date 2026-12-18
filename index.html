@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9fc">
+<meta name="description" content="Suraksha AI helps you inspect suspicious messages, understand red flags and choose safer next steps.">
+<title>Suraksha AI — Message Safety Checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#15243a;--muted:#68788e;--blue:#315fe9;--blue-dark:#214bc5;--teal:#0e9f96;--line:#e5eaf1;--surface:#fff;--bg:#f7f9fc;--red:#c94752;--amber:#a96c13;--green:#16805c;--shadow:0 18px 50px rgba(28,52,88,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+header{height:76px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font:800 18px Manrope;letter-spacing:-.6px}.brand-mark{height:38px;width:38px;border-radius:12px;background:linear-gradient(145deg,#386ef1,#10a89d);color:#fff;display:grid;place-items:center;box-shadow:0 7px 18px #315fe92e}.brand em{font-style:normal;color:var(--blue)}.navlinks{display:flex;gap:28px;color:#617187;font-size:12px;font-weight:600}.navlinks a:hover{color:var(--blue)}.nav-right{display:flex;align-items:center;gap:12px}.privacy{font-size:10px;color:var(--teal);font-weight:700;background:#eaf8f4;border:1px solid #d7f0e8;border-radius:99px;padding:7px 11px}
+.hero{padding:67px 0 39px;background:radial-gradient(ellipse at 83% 25%,#e6efff 0,transparent 40%),linear-gradient(180deg,#fbfdff,#f7f9fc)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #0e9f961b}
+h1,h2,h3,p{margin-top:0}h1{font:800 clamp(43px,5.7vw,69px)/1.08 Manrope;letter-spacing:-3.4px;margin:17px 0}.gradient{background:linear-gradient(95deg,#315fe9,#0c9f96);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{font-size:15px;line-height:1.85;color:var(--muted);max-width:570px}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.btn{border:1px solid transparent;border-radius:10px;padding:12px 17px;font-size:12px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 18px #315fe92b}.btn-primary:hover{background:var(--blue-dark);transform:translateY(-2px)}.btn-ghost{background:#fff;border-color:#dfe6ef;color:#42536a}.btn-ghost:hover{border-color:#a9bff1;color:var(--blue)}.hero-note{font-size:10px;color:#8a98a9;margin-top:15px}
+.visual{min-height:330px;display:grid;place-items:center;position:relative}.aura{width:275px;height:275px;border-radius:50%;background:radial-gradient(circle,#dff6f0 0,#eaf1ff 60%,#f8fbff 73%);display:grid;place-items:center;position:relative}.aura:before,.aura:after{content:"";position:absolute;border:1px solid #b7c9f1;border-radius:50%;inset:17px}.aura:after{inset:-16px;border-style:dashed;opacity:.6;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.shield{width:122px;height:142px;clip-path:polygon(50% 0,91% 16%,86% 66%,50% 100%,14% 66%,9% 16%);background:linear-gradient(145deg,#386ef1,#0ea89d);display:grid;place-items:center;color:#fff;font-size:48px;filter:drop-shadow(0 13px 18px #315fe93b)}.float{position:absolute;background:#fff;border:1px solid #e4eaf2;border-radius:12px;padding:11px 14px;box-shadow:0 13px 32px #18385a12;font-size:10px;color:#7a899b}.float b{display:block;font:700 12px Manrope;color:var(--ink)}.float i{font-style:normal;color:var(--teal);margin-right:5px}.f1{top:24px;left:0}.f2{top:112px;right:-4px}.f3{bottom:20px;left:13px}
+.trust{border-block:1px solid var(--line);background:#fff;padding:17px 0}.trust .container{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.trust span{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8190a2;font-weight:700}
+main{padding-bottom:70px}.section{padding:77px 0;scroll-margin-top:90px}.section-white{background:#fff}.section-head{max-width:680px;margin-bottom:32px}.kicker{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.section h2{font:750 clamp(30px,4vw,43px)/1.17 Manrope;letter-spacing:-1.7px;margin:11px 0}.section-head p{font-size:14px;color:var(--muted);line-height:1.85}
+.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.challenge-grid .section-head{margin:0}.challenge-list{display:grid;gap:11px}.challenge{display:flex;gap:13px;align-items:flex-start;padding:15px;background:#fff;border:1px solid var(--line);border-radius:13px}.challenge-icon{width:36px;height:36px;border-radius:10px;background:#eef3ff;color:var(--blue);display:grid;place-items:center;flex:none;font-size:16px}.challenge b{display:block;font:700 13px Manrope;margin-bottom:3px}.challenge p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;transition:.2s}.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cad8f6}.feature-icon{height:39px;width:39px;border-radius:11px;background:#eef3ff;color:var(--blue);display:grid;place-items:center;font-size:18px;margin-bottom:15px}.feature h3{font:700 14px Manrope;margin:0 0 7px}.feature p{font-size:11px;line-height:1.75;color:var(--muted);margin:0}
+.scanner-section{background:#f0f5fc}.scanner-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:18px;align-items:stretch}.scanner-intro{padding:25px 8px 25px 0}.scanner-intro h2{font:750 36px/1.15 Manrope;letter-spacing:-1.5px;margin:12px 0}.scanner-intro p{font-size:13px;color:var(--muted);line-height:1.8}.mini-points{display:grid;gap:9px;margin-top:20px}.mini-points span{font-size:11px;color:#53667d}.mini-points b{color:var(--teal);margin-right:8px}
+.app-card{background:#fff;border:1px solid #e0e7f0;border-radius:18px;padding:22px;box-shadow:0 15px 45px #1b3b620c}.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.app-top h3{font:750 16px Manrope;margin:0}.local-tag{font-size:9px;font-weight:800;color:#0d8b7c;background:#e9f8f4;border:1px solid #d3f0e8;border-radius:99px;padding:6px 9px}.field-label{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:800;color:#56677d;margin-bottom:8px}.field-label small{font-size:9px;font-weight:500;color:#96a3b2}textarea{width:100%;min-height:160px;resize:vertical;border:1px solid #dce4ef;border-radius:11px;padding:13px 14px;outline:none;background:#fcfdff;color:var(--ink);font:12px/1.7 "DM Sans",sans-serif}textarea:focus{border-color:#91acf0;box-shadow:0 0 0 3px #315fe914}textarea::placeholder{color:#9aa8b8}.upload-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:11px 12px;border:1px dashed #cbd7e7;background:#f9fbfe;border-radius:10px}.upload-copy b{display:block;font-size:10px}.upload-copy small{display:block;color:#8b99a9;font-size:9px}.upload-btn{border:1px solid #dbe4ef;background:#fff;color:#52647a;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800;cursor:pointer}.upload-btn:hover{border-color:var(--blue);color:var(--blue)}input[type=file]{display:none}.filename{font-size:9px;color:var(--teal);margin-top:5px;overflow-wrap:anywhere}.form-actions{display:flex;gap:9px;margin-top:13px}.form-actions .btn-primary{flex:1}.btn-clear{background:#f0f3f7;color:#617187}.btn-clear:hover{background:#e5eaf1}.privacy-note{font-size:9px;color:#8a98a9;margin-top:10px;line-height:1.6}.sample-row{margin-top:14px}.sample-label{font-size:9px;color:#8492a3;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}.sample-chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid #e0e7ef;background:#fff;color:#63748a;border-radius:99px;padding:6px 9px;font-size:9px;cursor:pointer}.chip:hover{border-color:#9cb5ef;color:var(--blue)}
+.results-card{margin-top:15px;background:#fff;border:1px solid #e0e7f0;border-radius:16px;padding:20px;display:none}.results-card.show{display:block}.result-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.result-head h3{font:750 15px Manrope;margin:0}.risk-pill{border-radius:99px;padding:6px 10px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.8px}.risk-high{background:#fff0f0;color:var(--red)}.risk-medium{background:#fff7e8;color:var(--amber)}.risk-low{background:#eaf8f1;color:var(--green)}.verdict-box{border:1px solid;border-radius:12px;padding:14px}.verdict-box.high{background:#fff6f6;border-color:#f2d4d5}.verdict-box.medium{background:#fffbf2;border-color:#f0e2c4}.verdict-box.low{background:#f3fbf7;border-color:#d5eee1}.verdict-title{font:800 19px Manrope}.verdict-box.high .verdict-title{color:var(--red)}.verdict-box.medium .verdict-title{color:var(--amber)}.verdict-box.low .verdict-title{color:var(--green)}.verdict-box p{font-size:11px;color:#64758a;margin:5px 0 0}.meter{height:6px;background:#e8edf3;border-radius:99px;overflow:hidden;margin-top:12px}.meter-fill{height:100%;width:0;transition:width .4s;border-radius:99px}.result-block{margin-top:15px}.result-block h4{font:750 11px Manrope;margin:0 0 8px}.flag-list{display:grid;gap:7px}.flag-item{display:flex;gap:9px;padding:10px;border:1px solid #e8edf3;border-radius:10px}.flag-dot{height:20px;width:20px;flex:none;border-radius:6px;background:#fff0f0;color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:900}.flag-item b{font-size:10px;display:block}.flag-item span{font-size:9px;color:var(--muted);display:block;line-height:1.55;margin-top:2px}.opinion{padding:13px;background:#f0f5ff;border:1px solid #dfe9fc;border-radius:11px;color:#526780;font-size:10px;line-height:1.7}.opinion strong{display:block;color:#2d559f;font:750 11px Manrope;margin-bottom:4px}.next-steps{padding-left:16px;margin:0;color:#60738a;font-size:10px}.next-steps li{margin:5px 0}.disclaimer{font-size:9px;color:#8a98a9;line-height:1.6;margin-top:13px}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.how-card{padding:19px;border:1px solid var(--line);border-radius:13px;background:#fff}.how-num{font:800 10px Manrope;color:var(--blue);background:#eef3ff;padding:6px 8px;border-radius:7px;display:inline-block}.how-card h3{font:700 13px Manrope;margin:14px 0 5px}.how-card p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.principle{padding:19px;border-left:3px solid var(--teal);border-radius:0 11px 11px 0;background:#f1faf8}.principle b{font:700 12px Manrope;display:block;margin-bottom:5px}.principle p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}
+.footer-cta{padding:65px 0}.cta-box{text-align:center;padding:48px 22px;border-radius:20px;background:linear-gradient(120deg,#eaf1ff,#e8f8f5);border:1px solid #dce8f2}.cta-box h2{font:800 clamp(27px,4vw,39px) Manrope;letter-spacing:-1.4px;margin:10px 0}.cta-box p{font-size:12px;color:var(--muted);margin:0 auto 20px;max-width:480px}
+footer{border-top:1px solid var(--line);background:#fff;padding:20px 0;color:#8795a5;font-size:9px}footer .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.navlinks{display:none}.hero-grid,.challenge-grid,.scanner-layout{grid-template-columns:1fr}.visual{min-height:300px}.scanner-intro{padding:0}.features{grid-template-columns:1fr 1fr}.how-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.container{width:calc(100% - 30px)}header{height:68px}.privacy{font-size:9px}.hero{padding:48px 0 25px}h1{letter-spacing:-2.3px}.hero-copy{font-size:13px}.visual{transform:scale(.88);margin:-12px 0}.trust .container{justify-content:center}.section{padding:58px 0}.features,.principles{grid-template-columns:1fr}.how-grid{grid-template-columns:1fr 1fr}.app-card{padding:15px}.form-actions{flex-direction:column}.upload-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="brand" href="#home"><span class="brand-mark">S</span> SURAKSHA <em>AI</em></a>
+<nav class="navlinks"><a href="#challenge">The problem</a><a href="#features">Capabilities</a><a href="#scanner">Check a message</a><a href="#how">How it works</a></nav>
+<div class="nav-right"><span class="privacy">● PRIVATE BY DESIGN</span></div>
+</div></header>
+<section class="hero" id="home"><div class="container hero-grid">
+<div><div class="eyebrow">A smarter way to question suspicious messages</div>
+<h1>Pause before you trust.<br><span class="gradient">Protect what matters.</span></h1>
+<p class="hero-copy">Scams are designed to catch you off guard. Suraksha AI helps you slow things down, spot common warning signs in suspicious messages and understand what to do next.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#scanner">Check a message <span>→</span></a><a class="btn btn-ghost" href="#how">How it works</a></div>
+<div class="hero-note">Message checks run locally in your browser in this demo. Your text is not uploaded.</div>
+</div>
+<div class="visual"><div class="aura"><div class="shield">✓</div></div><div class="float f1"><i>✦</i><b>Suspicious signals</b>Look beyond the wording</div><div class="float f2"><i>◎</i><b>Clear explanations</b>Understand the warning</div><div class="float f3"><i>✓</i><b>Safer decisions</b>Verify before you act</div></div>
+</div></section>
+<div class="trust"><div class="container"><span>Awareness first</span><span>Explainable checks</span><span>Human judgement</span><span>Responsible technology</span></div></div>
+<main>
+<section class="section section-white" id="challenge"><div class="container challenge-grid">
+<div class="section-head"><div class="kicker">THE PROBLEM</div><h2>Scams don't always look like scams.</h2><p>A message can look official, sound urgent or come from an account that appears familiar. The pressure to respond quickly is often part of the trick.</p><p>Suraksha AI is built around one simple habit: pause, inspect the warning signs and verify through a trusted channel.</p></div>
+<div class="challenge-list"><article class="challenge"><div class="challenge-icon">!</div><div><b>Urgency and fear</b><p>Threats of account suspension, penalties or missed rewards can rush people into action.</p></div></article><article class="challenge"><div class="challenge-icon">⌁</div><div><b>Impersonation</b><p>Fraudsters may pose as banks, delivery services, government departments or people you know.</p></div></article><article class="challenge"><div class="challenge-icon">↗</div><div><b>Suspicious links and requests</b><p>Unexpected links, payment demands and requests for OTPs or passwords deserve extra scrutiny.</p></div></article></div>
+</div></section>
+<section class="section" id="features"><div class="container"><div class="section-head"><div class="kicker">WHAT SURAKSHA AI DOES</div><h2>More context. Fewer blind clicks.</h2><p>Paste a message, inspect warning signs and get a practical recommendation. The checker is a guide, not a guarantee.</p></div>
+<div class="features">
+<article class="feature"><div class="feature-icon">⌕</div><h3>Message analysis</h3><p>Review message wording for common scam patterns, suspicious requests and pressure tactics.</p></article>
+<article class="feature"><div class="feature-icon">⚑</div><h3>Red-flag explanations</h3><p>See which parts of a message deserve attention and why each signal matters.</p></article>
+<article class="feature"><div class="feature-icon">◉</div><h3>Risk assessment</h3><p>Get a simple low, medium or high concern assessment based on the signals detected.</p></article>
+<article class="feature"><div class="feature-icon">✧</div><h3>Practical opinion</h3><p>Receive a plain-language recommendation instead of a confusing technical result.</p></article>
+<article class="feature"><div class="feature-icon">✓</div><h3>Safer next steps</h3><p>Learn how to verify a sender, avoid sharing sensitive information and respond carefully.</p></article>
+<article class="feature"><div class="feature-icon">⌂</div><h3>Privacy-conscious demo</h3><p>In this prototype, text analysis happens in your browser and is not sent to a server.</p></article>
+</div></div></section>
+<section class="section scanner-section" id="scanner"><div class="container scanner-layout">
+<div class="scanner-intro"><div class="kicker">TRY THE MESSAGE CHECKER</div><h2>Something feel off?<br>Let's look closer.</h2><p>Paste a message or upload a plain-text file. Suraksha AI will highlight patterns that may indicate a scam, explain its opinion and suggest safer next steps.</p><div class="mini-points"><span><b>✓</b> No account needed for this demo</span><span><b>✓</b> Supports pasted text and .txt uploads</span><span><b>✓</b> Your message stays in this browser</span></div></div>
+<div>
+<div class="app-card">
+<div class="app-top"><h3>Message safety check</h3><span class="local-tag">● LOCAL DEMO</span></div>
+<label class="field-label" for="message">MESSAGE CONTENT <small id="charCount">0 characters</small></label>
+<textarea id="message" maxlength="12000" aria-describedby="inputError" placeholder="Paste the message you want to check here…
+
+Example: Your account will be suspended today. Verify your details immediately using this link."></textarea>
+<div id="inputError" role="alert" style="color:#c94752;font-size:10px;margin-top:6px;min-height:0"></div>
+<div class="upload-row"><div class="upload-copy"><b>Or upload a message file</b><small>Plain text files only · Maximum 1 MB</small><div class="filename" id="filename"></div></div><label class="upload-btn" for="fileInput">↑ Choose .txt file</label><input id="fileInput" type="file" accept=".txt,text/plain"></div>
+<div class="form-actions"><button class="btn btn-primary" id="analyse">Analyse message <span>→</span></button><button class="btn btn-clear" id="clear">Clear</button></div>
+<div class="privacy-note">Transparent demo: checks run in your browser using scam-pattern rules. This is not a live AI model, fraud database or sender-authentication service. Your message is not uploaded.</div>
+<div class="sample-row"><div class="sample-label">Try an example</div><div class="sample-chips"><button class="chip" data-sample="bank">Bank alert</button><button class="chip" data-sample="prize">Prize message</button><button class="chip" data-sample="job">Job offer</button><button class="chip" data-sample="normal">Everyday message</button></div></div>
+</div>
+<div class="results-card" id="results" aria-live="polite">
+<div class="result-head"><h3>Your assessment</h3><span class="risk-pill" id="riskPill">Review</span></div>
+<div class="verdict-box" id="verdictBox"><div class="verdict-title" id="verdictTitle"></div><p id="verdictSummary"></p><div class="meter"><div class="meter-fill" id="meterFill"></div></div><div id="scoreCaption" style="font-size:9px;color:#8a98a9;margin-top:6px">Pattern signal score</div></div>
+<div class="result-block"><h4>Red flags found</h4><div class="flag-list" id="flagList"></div></div>
+<div class="result-block"><h4>Suraksha AI's opinion</h4><div class="opinion"><strong id="opinionHeading"></strong><span id="opinionText"></span></div></div>
+<div class="result-block"><h4>What to do next</h4><ul class="next-steps" id="nextSteps"></ul></div>
+<div class="disclaimer">A low score does not certify a message as genuine. A high score does not establish fraud by itself. Always verify unexpected requests independently, especially those involving money, account access or personal information.</div>
+</div>
+</div>
+</div></section>
+<section class="section section-white" id="how"><div class="container"><div class="section-head"><div class="kicker">HOW IT WORKS</div><h2>A simple check. A smarter next step.</h2><p>The experience is designed to make message review understandable, even if you're not a cybersecurity expert.</p></div>
+<div class="how-grid"><article class="how-card"><span class="how-num">01 / INPUT</span><h3>Paste or upload</h3><p>Add the message you want to inspect.</p></article><article class="how-card"><span class="how-num">02 / INSPECT</span><h3>Find the signals</h3><p>Check for common language and request patterns.</p></article><article class="how-card"><span class="how-num">03 / UNDERSTAND</span><h3>Read the opinion</h3><p>See what stood out and why it matters.</p></article><article class="how-card"><span class="how-num">04 / VERIFY</span><h3>Choose carefully</h3><p>Use trusted channels before taking action.</p></article></div></div></section>
+<section class="section"><div class="container"><div class="section-head"><div class="kicker">OUR PRINCIPLES</div><h2>Helpful technology. Human decisions.</h2></div><div class="principles"><article class="principle"><b>Explain, don't just label</b><p>People should understand why a message looks suspicious, not just see a risk label.</p></article><article class="principle"><b>Verification comes first</b><p>An automated check should support, never replace, independent verification.</p></article><article class="principle"><b>Awareness is protection</b><p>Better digital habits are as important as better detection tools.</p></article></div></div></section>
+<section class="footer-cta"><div class="container"><div class="cta-box"><div class="kicker">SURAKSHA AI</div><h2>When in doubt, take a moment.</h2><p>Pause when a message pressures you. Verify through official channels. Protect what matters.</p><a class="btn btn-primary" href="#scanner">Check a message ↑</a></div></div></section>
+</main>
+<footer><div class="container"><span>© 2026 Suraksha AI · Team Cyberon</span><span>Pause. Verify. Protect.</span></div></footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const message = $('message');
+const MAX_CHARS = 12000;
+const MAX_FILE = 1024 * 1024;
+
+function updateCount() {
+  $('charCount').textContent = `${message.value.length.toLocaleString()} / ${MAX_CHARS.toLocaleString()} characters`;
+}
+message.addEventListener('input', updateCount);
+message.addEventListener('keydown', (event) => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') analyseMessage();
+});
+
+// These are transparent pattern checks, not a machine-learning model or a live fraud database.
+const rules = [
+  { id:'credential', title:'Sensitive information or credentials', weight:38,
+    re:/\b(otp|one[ -]?time password|password|passcode|pin|cvv|cvc|full card number|net ?banking|login credentials|bank details|aadhaar number|pan number|share.{0,25}(otp|pin|password|bank details|card details)|tell us.{0,20}(otp|pin))\b/i,
+    explain:'The message mentions credentials or sensitive banking information. Never disclose an OTP, PIN, CVV or password to someone who contacts you.' },
+  { id:'remote', title:'Remote access or screen-sharing request', weight:42,
+    re:/\b(anydesk|teamviewer|quick.?support|remote access|screen.?share|install.{0,30}(app|application)|download.{0,30}(app|application).{0,30}(support|refund|kyc|bank))\b/i,
+    explain:'Scammers may ask you to install remote-access software or share your screen so they can control or view your device.' },
+  { id:'upi_collect', title:'UPI collect request or payment approval', weight:32,
+    re:/\b(approve|accept|authori[sz]e|enter).{0,35}(upi|collect request|payment request)|\b(upi pin|scan.{0,20}qr).{0,35}(receive|refund|cashback|money)\b/i,
+    explain:'Receiving money generally does not require entering your UPI PIN or approving an unexpected collect request. Check the payment details carefully.' },
+  { id:'urgency', title:'Urgency or time pressure', weight:17,
+    re:/\b(urgent|immediately|right now|within\s+\d+\s*(minutes?|hours?)|act now|expires? today|last warning|final notice|limited time|today only|before midnight)\b/i,
+    explain:'The message pressures you to act quickly. Scammers use time limits to stop people from checking the request.' },
+  { id:'threat', title:'Threat of account or service loss', weight:20,
+    re:/\b(account.{0,35}(blocked|suspended|closed|frozen|deactivated)|blocked|suspended|deactivated|frozen|legal action|arrest warrant|electricity.{0,25}(disconnect|cut)|sim.{0,20}(block|deactivat)|service.{0,20}terminated)\b/i,
+    explain:'A threat of account closure, disconnection, arrest or penalty can be used to frighten you into acting without verification.' },
+  { id:'link', title:'Link or shortened URL included', weight:12,
+    re:/(https?:\/\/|www\.|\b(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|rb\.gy|is\.gd)\b)/i,
+    explain:'An unexpected link may lead to a fake sign-in or payment page. Do not open it just to check; visit the organisation’s official app or type its known website address yourself.' },
+  { id:'prize', title:'Unexpected prize, lottery or reward', weight:19,
+    re:/\b(won|winner|prize|reward|lottery|giveaway|claim your|congratulations|lucky draw|cashback bonus)\b/i,
+    explain:'Unexpected rewards are a common lure, especially when you did not enter a contest or are asked to pay a fee to claim them.' },
+  { id:'payment', title:'Money transfer, fee or advance payment requested', weight:25,
+    re:/\b(pay now|transfer money|send money|processing fee|claim fee|registration fee|refundable fee|security deposit|gift card|cryptocurrency|bitcoin|payment required|deposit now|pay.{0,20}(to release|to receive|to claim))\b/i,
+    explain:'A request to pay upfront or transfer money should be verified independently, particularly if it is unexpected or linked to a prize, job or delivery.' },
+  { id:'authority', title:'Organisation or authority invoked', weight:7,
+    re:/\b(bank|rbi|income tax|police|customs|courier|delivery|electricity department|government|customer support|telecom|aadhaar|pan card|kyc|traffic challan)\b/i,
+    explain:'The message invokes a trusted organisation. Scammers can impersonate real brands and authorities, so verify through contact details you find independently.' },
+  { id:'secrecy', title:'Secrecy or isolation instruction', weight:22,
+    re:/\b(do not tell|don't tell|keep this confidential|don't share this|do not contact|don't call|keep it secret|tell nobody|don't inform anyone)\b/i,
+    explain:'Pressure to keep a request secret or avoid contacting others is a manipulation warning sign.' },
+  { id:'job', title:'Job or work-from-home fee pattern', weight:26,
+    re:/\b(job|work from home|part.?time|task.?based|daily income|earn.{0,15}(per day|daily)|recruitment).{0,70}(fee|deposit|recharge|investment|telegram|whatsapp)|\b(pay|deposit|recharge).{0,35}(to get|for job|to unlock task|withdraw earnings)\b/i,
+    explain:'A job offer that requires deposits, recharges or payments to unlock tasks or withdraw earnings is a strong warning sign.' },
+  { id:'delivery', title:'Parcel, customs or delivery-fee pattern', weight:18,
+    re:/\b(parcel|package|courier|delivery).{0,65}(held|failed|address|customs|fee|redelivery|release|pending)|\b(customs|redelivery).{0,40}(fee|pay|link)\b/i,
+    explain:'Unexpected parcel messages may be used to collect card details or small payments. Check tracking only through the courier’s official website or app.' },
+  { id:'format', title:'Alarmist formatting', weight:5,
+    re:/([A-Z]{7,}|!!!+|\${2,})/,
+    explain:'Excessive capital letters or punctuation can be used to create alarm. This is a weak signal on its own and is not proof of fraud.' },
+  { id:'payment_method', title:'Hard-to-reverse or unusual payment method', weight:22,
+    re:/\b(gift card|crypto|bitcoin|wire transfer|personal upi|send.{0,15}upi|payment to.{0,25}personal account)\b/i,
+    explain:'Requests for gift cards, cryptocurrency or transfers to personal accounts can be difficult to reverse. Verify before paying.' }
+];
+
+function analyse(text) {
+  const flags = rules.filter(rule => rule.re.test(text));
+  let score = flags.reduce((sum, rule) => sum + rule.weight, 0);
+  const ids = new Set(flags.map(flag => flag.id));
+  if (ids.has('credential')) score = Math.max(score, 82);
+  if (ids.has('remote')) score = Math.max(score, 84);
+  if (ids.has('upi_collect') && (ids.has('urgency') || ids.has('payment'))) score = Math.max(score, 78);
+  if (ids.has('link') && (ids.has('urgency') || ids.has('threat'))) score = Math.max(score, 64);
+  if (ids.has('prize') && ids.has('payment')) score = Math.max(score, 76);
+  if (ids.has('job') && ids.has('payment')) score = Math.max(score, 78);
+  if (ids.has('secrecy') && (ids.has('payment') || ids.has('credential'))) score = Math.max(score, 75);
+  score = Math.min(99, score);
+  const level = score >= 60 ? 'high' : score >= 27 ? 'medium' : 'low';
+  return { flags, score, level };
+}
+
+function addFlag(list, title, explanation, safe) {
+  const item = document.createElement('div'); item.className = 'flag-item';
+  const dot = document.createElement('div'); dot.className = 'flag-dot';
+  if (safe) { dot.style.background = '#eaf8f1'; dot.style.color = '#16805c'; dot.textContent = '✓'; }
+  else dot.textContent = '!';
+  const content = document.createElement('div');
+  const heading = document.createElement('b'); heading.textContent = title;
+  const detail = document.createElement('span'); detail.textContent = explanation;
+  content.append(heading, detail); item.append(dot, content); list.append(item);
+}
+
+function renderResult(text) {
+  const result = analyse(text);
+  const copy = {
+    high: {
+      label:'Likely scam / high concern', pill:'High concern',
+      summary:'This message contains strong scam indicators. Treat it as suspicious and do not act on its instructions unless you independently confirm them.',
+      heading:'Recommendation: do not engage yet',
+      opinion:'Do not click links, install apps, share information, approve payment requests or send money based on this message. Contact the organisation using its official app, website or a phone number you find yourself.',
+      steps:['Do not click links or download attachments in the message.','Never share an OTP, password, PIN or CVV, and do not approve an unexpected UPI collect request.','Verify the claim using the official app or contact details you find independently.','If you have already lost money in India, contact your bank immediately and call 1930 or report at cybercrime.gov.in.']
+    },
+    medium: {
+      label:'Suspicious / verify first', pill:'Caution',
+      summary:'Some warning signs are present. This is not proof of fraud, but you should verify the sender and request before responding.',
+      heading:'Recommendation: pause and verify',
+      opinion:'Do not rely on the display name, phone number or link in the message. Find the organisation’s official contact details separately and check whether the request is genuine.',
+      steps:['Check the sender address or number, but remember these can be spoofed.','Open the official app or type the organisation’s known website address yourself.','Do not share sensitive information, install remote-access apps or pay a fee until confirmed.']
+    },
+    low: {
+      label:'No obvious scam signals found', pill:'Lower concern',
+      summary:'The checks did not find strong common scam patterns. That does not mean the message is verified, genuine or safe.',
+      heading:'Recommendation: use normal caution',
+      opinion:'This text looks lower-risk based on the patterns checked, but the tool cannot authenticate the sender, inspect hidden links or confirm whether the claims are true. Verify unexpected requests independently.',
+      steps:['If the message was unexpected, confirm it with the sender through a separate channel.','Be careful with links, attachments and requests for money or personal information.','For banking, government or account matters, use the organisation’s official app or website.']
+    }
+  }[result.level];
+
+  const box = $('verdictBox'), pill = $('riskPill');
+  box.className = `verdict-box ${result.level}`;
+  pill.className = `risk-pill risk-${result.level}`;
+  pill.textContent = copy.pill;
+  $('verdictTitle').textContent = copy.label;
+  $('verdictSummary').textContent = copy.summary;
+  $('meterFill').style.width = `${result.score}%`;
+  $('meterFill').style.background = result.level === 'high' ? '#c94752' : result.level === 'medium' ? '#d29a36' : '#16805c';
+  const list = $('flagList'); list.replaceChildren();
+  if (!result.flags.length) addFlag(list, 'No common red flags matched', 'The pattern checker did not find a match. A scam can still be written in ordinary, convincing language.', true);
+  result.flags.forEach(flag => addFlag(list, flag.title, flag.explain, false));
+  $('opinionHeading').textContent = copy.heading;
+  $('opinionText').textContent = copy.opinion;
+  const steps = $('nextSteps'); steps.replaceChildren();
+  copy.steps.forEach(step => { const li = document.createElement('li'); li.textContent = step; steps.append(li); });
+  $('scoreCaption').textContent = `Pattern signal score: ${result.score}/99 · heuristic indicator, not a probability`;
+  $('results').classList.add('show');
+  $('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function analyseMessage() {
+  const text = message.value.trim();
+  if (!text) {
+    message.focus(); message.setAttribute('aria-invalid','true');
+    $('inputError').textContent = 'Paste a message first, then select Analyse message.';
+    return;
+  }
+  message.removeAttribute('aria-invalid'); $('inputError').textContent = '';
+  renderResult(text);
+}
+$('analyse').addEventListener('click', analyseMessage);
+$('clear').addEventListener('click', () => {
+  message.value = ''; updateCount(); $('fileInput').value = ''; $('filename').textContent = '';
+  $('results').classList.remove('show'); $('inputError').textContent = '';
+  message.removeAttribute('aria-invalid'); message.focus();
+});
+$('fileInput').addEventListener('change', async event => {
+  const file = event.target.files && event.target.files[0]; if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.txt') || file.size > MAX_FILE) {
+    $('inputError').textContent = 'Please choose a plain .txt file smaller than 1 MB.'; event.target.value = ''; return;
+  }
+  try {
+    message.value = (await file.text()).slice(0, MAX_CHARS);
+    updateCount(); $('filename').textContent = `Loaded: ${file.name}`;
+    $('inputError').textContent = file.size > MAX_CHARS ? 'The file was shortened to the 12,000-character limit.' : '';
+    message.focus();
+  } catch {
+    $('inputError').textContent = 'The file could not be read. Try copying and pasting the message instead.';
+  }
+});
+const samples = {
+  bank:'URGENT: Your bank account will be blocked in 10 minutes. Complete KYC immediately using http://bit.ly/example and share the OTP to keep your account active.',
+  prize:'Congratulations! You have won a ₹50,000 reward in our lucky draw. Pay a small processing fee now and share your bank details to claim your prize.',
+  job:'Work from home! Earn ₹5,000 daily by completing simple tasks. Deposit ₹1,000 to unlock your tasks and withdraw your earnings.',
+  normal:'Hi! Just confirming our meeting tomorrow at 11 AM in the library. Let me know if you need to reschedule.'
+};
+document.querySelectorAll('[data-sample]').forEach(button => button.addEventListener('click', () => {
+  message.value = samples[button.dataset.sample] || ''; updateCount();
+  $('filename').textContent = ''; $('inputError').textContent = ''; $('results').classList.remove('show');
+  message.focus();
+}));
+
+// Drag-and-drop .txt support, while keeping the ordinary file picker available.
+const dropArea = document.querySelector('.upload-row');
+['dragenter','dragover'].forEach(type => dropArea.addEventListener(type, event => { event.preventDefault(); dropArea.style.borderColor = '#315fe9'; }));
+['dragleave','drop'].forEach(type => dropArea.addEventListener(type, event => { event.preventDefault(); dropArea.style.borderColor = ''; }));
+dropArea.addEventListener('drop', async event => {
+  const file = event.dataTransfer.files && event.dataTransfer.files[0]; if (!file) return;
+  if (!file.name.toLowerCase().endsWith('.txt') || file.size > MAX_FILE) { $('inputError').textContent = 'Drop a plain .txt file smaller than 1 MB.'; return; }
+  message.value = (await file.text()).slice(0, MAX_CHARS); updateCount(); $('filename').textContent = `Loaded: ${file.name}`;
+});
+updateCount();
+
+</script>
+</body>
+</html>
